@@ -4,6 +4,8 @@ from django.contrib import messages
 from .models import FoodEntry
 from .forms import FoodEntryForm
 from django.db import models
+from django.db.models import Sum
+from datetime import timedelta
 
 def home(request):
     """
@@ -57,3 +59,22 @@ def reset_day(request):
     else:
         messages.error(request, "Invalid request method.")
     return redirect('calorie_tracker:home')
+
+# history
+def history(request):
+    """
+    Show daily calorie totals for the past 30 days.
+    """
+    today = timezone.localdate()
+    start_date = today - timedelta(days=30)
+
+    daily_totals = (
+        FoodEntry.objects
+        .filter(date__gte=start_date)
+        .values('date')
+        .annotate(total_calories=Sum('calories'))
+        .order_by('-date')
+    )
+
+    context = {'daily_totals': daily_totals,}
+    return render(request, 'history.html', context)

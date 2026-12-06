@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}History · Calorie Tracker{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">History</h2>
+        <a href="{% url 'calorie_tracker:home' %}" class="text-sm text-amber-700 hover:text-amber-800">
+            Back to today
+        </a>
+    </div>
+
+    <div class="border border-stone-200 rounded-lg bg-white divide-y divide-stone-200">
+        {% for day in daily_totals %}
+            <div class="flex items-center justify-between px-4 py-3.5">
+                <div>
+                    <p class="font-medium">{{ day.date|date:"M j, Y" }}</p>
+                    <p class="text-sm text-stone-500">
+                        {% if day.date == today %}Today{% endif %}
+                    </p>
+                </div>
+                <p class="font-semibold">{{ day.total_calories }} kcal</p>
+            </div>
+        {% empty %}
+            <p class="px-4 py-10 text-center text-stone-500 text-sm">No history yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
