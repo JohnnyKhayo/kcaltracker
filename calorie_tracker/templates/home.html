@@ -13,20 +13,32 @@
     </div>
 
     <!-- Add form -->
-    <form method="post" class="space-y-4">
-        {% csrf_token %}
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-            <div class="sm:col-span-3">
-                {{ form.name }}
-            </div>
-            <div class="sm:col-span-2">
-                {{ form.calories }}
-            </div>
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+    
+    {% if form.errors %}
+        <div class="text-sm text-red-600">
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
         </div>
-        <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors">
-            Add food
-        </button>
-    </form>
+    {% endif %}
+
+    <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+        <div class="sm:col-span-3">
+            {{ form.name }}
+        </div>
+        <div class="sm:col-span-2">
+            {{ form.calories }}
+        </div>
+    </div>
+    <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors">
+        Add food
+    </button>
+</form>
 
     <!-- List -->
     <div class="divide-y divide-stone-200 border border-stone-200 rounded-lg bg-white">

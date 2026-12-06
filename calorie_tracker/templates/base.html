@@ -28,5 +28,16 @@
 
         {% block content %}{% endblock %}
     </main>
+
+    <script>
+    setTimeout(() => {
+        document.querySelectorAll('[class*="bg-emerald"], [class*="bg-red"]').forEach(el => {
+            el.style.transition = 'opacity 0.5s';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 1500);
+        });
+    }, 4000);
+</script>
+
 </body>
 </html>
