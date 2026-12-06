@@ -13,6 +13,7 @@ def home(request):
     entries = FoodEntry.objects.filter(date=today)
     total_calories = entries.aggregate(total=models.Sum('calories'))['total'] or 0
 
+
     if request.method == 'POST':
         form = FoodEntryForm(request.POST)
         if form.is_valid():
@@ -31,6 +32,7 @@ def home(request):
         'today': today,
     }
     return render(request, 'home.html', context)
+
 
 def delete_entry(request, pk):
     """
