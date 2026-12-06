@@ -19,7 +19,7 @@ def home(request):
         if form.is_valid():
             form.save()
             messages.success(request, "Food item added successfully.")
-            return redirect('home')
+            return redirect('calorie_tracker:home')
         else:
             messages.error(request, "Please correct the errors below.")
     else:
@@ -44,7 +44,7 @@ def delete_entry(request, pk):
         messages.success(request, f"'{entry.name}' deleted.")
     else:
         messages.error(request, "Invalid request method.")
-    return redirect('home')
+    return redirect('calorie_tracker:home')
 
 def reset_day(request):
     """
@@ -56,4 +56,4 @@ def reset_day(request):
         messages.success(request, f"Reset complete. {deleted_count} item(s) removed.")
     else:
         messages.error(request, "Invalid request method.")
-    return redirect('home')
+    return redirect('calorie_tracker:home')
