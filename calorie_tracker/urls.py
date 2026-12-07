@@ -12,4 +12,5 @@ urlpatterns = [
     path("reset/", views.reset_day, name="reset_day"),
     path('history/', views.history, name='history'),
     path('edit/<int:pk>/', views.edit_entry, name='edit_entry'),
+    path("register/", views.register, name="register"),
 ]
