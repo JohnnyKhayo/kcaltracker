@@ -23,7 +23,7 @@ A simple Django web application that allows users to track their daily calorie i
 
 ### 1. Clone the repository
 ```
-git clone https://github.com/yourusername/calorie_counter.git
+git clone https://github.com/JohnnyKhayo/kcaltracker.git
 cd calorie_counter
 ```
 

@@ -78,3 +78,24 @@ def history(request):
 
     context = {'daily_totals': daily_totals,}
     return render(request, 'history.html', context)
+
+def edit_entry(request, pk):
+    """
+    Edit an existing food entry.
+    """
+    entry = get_object_or_404(FoodEntry, pk=pk)
+    
+    if request.method == 'POST':
+        form = FoodEntryForm(request.POST, instance=entry)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Food item updated successfully.")
+            return redirect('calorie_tracker:home')
+    else:
+        form = FoodEntryForm(instance=entry)
+    
+    context = {
+        'form': form,
+        'entry': entry,
+    }
+    return render(request, 'edit_entry.html', context)
